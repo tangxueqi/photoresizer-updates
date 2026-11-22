@@ -77,14 +77,18 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 29 MB</span>
-      <span class="tag">版本 1.142</span>
+      <span class="tag">版本 1.143</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v212/BingYing-1.142.apk" download>下载 APK 安装包（v1.142）</a>
+    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk" download>下载 APK 安装包（v1.143）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v212/BingYing-1.142.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.142：修复「分析图片」大文件卡顿——改分块加载</strong><br>
+      <strong>✓ v1.143：修复自定义抠白底模型归一化——ISNet 不再抠丢底座</strong><br>
+      你反馈用抠白底功能时，生锈零件的<strong>带孔底座整块丢失</strong>。我下载原图与结果图逐像素复现，确认不是代码裁剪、不是合成 bug，而是<strong>内置 RMBG-1.4 模型对该零件识别失败</strong>（底座区域 mask 全 0），按你的选择不动内置模型，改为修好自定义模型链路。根因：添加 ISNet / U2Net / RMBG 等直链时，App 一律套用 <strong>ImageNet 归一化</strong>，而这类 rembg 生态模型要求 <strong>(x/255-0.5)/1</strong>——用错会让 ISNet 输出几乎全背景。现在按模型名/直链<strong>自动识别</strong>（isnet / u2net / rmbg / rembg / silueta 等）并切到正确预处理，添加对话框里也<strong>能看见并手动覆盖</strong>这个选项；BiRefNet 等仍走 ImageNet。你自己添加 ISNet general-use 直链即可完整抠出底座。<strong>内置 RMBG-1.4 保持不变</strong>。全量单测 <strong>822 项：820 通过、0 失败、2 跳过</strong>。同一张正式签名证书，可直接覆盖安装。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.142（历史）：修复「分析图片」大文件卡顿——改分块加载</strong><br>
       你反馈「文件太大了，卡机」。根因是上一版把整张图（几百万字符）一次性塞进文本框，渲染不过来。这版改为<strong>分块加载</strong>：一次只显示 <strong>16KB</strong>，用「上一块 / 下一块」翻页浏览编辑，<strong>翻页不丢改动</strong>；另存时流式按块拼接、内存恒定，再大的图也不卡。<strong>一块都没改就另存</strong>的文件与原图<strong>逐字节完全一致（100% 保真）</strong>，改过的块按文本框内容编码写出。全量单测 <strong>815 通过、0 失败、2 跳过</strong>。同一张正式签名证书，可直接覆盖安装。
     </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
