@@ -1,13 +1,13 @@
 {
-  "versionCode": 143,
-  "versionName": "1.142",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v212/BingYing-1.142.apk",
-  "size": 29605260,
+  "versionCode": 144,
+  "versionName": "1.143",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk",
+  "size": 29605256,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v212/BingYing-1.142.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v212/BingYing-1.142.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v212/BingYing-1.142.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v212/BingYing-1.142.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk"
   ],
-  "notes": "v1.142 修复「分析图片」大文件卡顿：上一版把整张图（几百万字符）一次性塞进文本框会卡死。这版改为分块加载——一次只显示 16KB，可翻块浏览编辑、翻页不丢改动；另存时流式按块拼接，内存恒定。一块都没改就另存与原图逐字节完全一致（100% 保真），改过的块按文本编码写出。全量单测 815 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.143 修复自定义抠白底模型归一化：以前添加 ISNet / U2Net / RMBG 等直链时一律套用 ImageNet 归一化，导致 ISNet 输出几乎全背景、生锈零件的带孔底座整块丢失。现在按模型名/直链自动识别（isnet / u2net / rmbg / rembg / silueta 等），默认切到 (x/255-0.5)/1 官方预处理；「添加模型」对话框里也能看到并手动覆盖这个选项，BiRefNet 等仍走 ImageNet。内置 RMBG-1.4 模型不变。全量单测 822 项：820 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
