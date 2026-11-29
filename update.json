@@ -1,13 +1,13 @@
 {
-  "versionCode": 144,
-  "versionName": "1.143",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk",
-  "size": 29605256,
+  "versionCode": 145,
+  "versionName": "1.144",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v214/BingYing-1.144.apk",
+  "size": 29605261,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v213/BingYing-1.143.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v214/BingYing-1.144.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v214/BingYing-1.144.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v214/BingYing-1.144.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v214/BingYing-1.144.apk"
   ],
-  "notes": "v1.143 修复自定义抠白底模型归一化：以前添加 ISNet / U2Net / RMBG 等直链时一律套用 ImageNet 归一化，导致 ISNet 输出几乎全背景、生锈零件的带孔底座整块丢失。现在按模型名/直链自动识别（isnet / u2net / rmbg / rembg / silueta 等），默认切到 (x/255-0.5)/1 官方预处理；「添加模型」对话框里也能看到并手动覆盖这个选项，BiRefNet 等仍走 ImageNet。内置 RMBG-1.4 模型不变。全量单测 822 项：820 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.144 修复「图片拼接」：选进格子的图片以前是等比裁剪铺满，会把图片超出格子的部分裁掉。这版改为按框大小等比缩放、居中完整显示，整张图都落在格子里不裁内容，图片与框比例不同时留白边；预览与导出用同一套逻辑，所见即所得。排列模板、逐格指定、未指定留白等原有行为不变。全量单测 828 项：826 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
