@@ -1,13 +1,13 @@
 {
-  "versionCode": 147,
-  "versionName": "1.146",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v216/BingYing-1.146.apk",
-  "size": 29605264,
+  "versionCode": 148,
+  "versionName": "1.147",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk",
+  "size": 29605272,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v216/BingYing-1.146.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v216/BingYing-1.146.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v216/BingYing-1.146.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v216/BingYing-1.146.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk"
   ],
-  "notes": "v1.146「图片拼接」新增 A4 纸快捷规格：按 300dpi 打印标准 2480×3508（210×297mm 竖版），一点即用，预览与导出严格同尺寸。预设区改为 4 列排布以容纳新增项且不影响预览比例。全量单测 836 项：834 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.147 修复「图片拼接」规格区显示：宽度/高度输入框去掉过小的固定高度，改用 Material3 默认高度，数字不再被裁掉一半；快捷预设字号与内边距调整，1080×1080 等长尺寸完整显示不再截断。全量单测 836 项：834 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
