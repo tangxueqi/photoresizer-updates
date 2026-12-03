@@ -77,14 +77,18 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 29 MB</span>
-      <span class="tag">版本 1.147</span>
+      <span class="tag">版本 1.148</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk" download>下载 APK 安装包（v1.147）</a>
+    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk" download>下载 APK 安装包（v1.148）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.147：修复「图片拼接」规格区数字被裁一半、预设文字截断</strong><br>
+      <strong>✓ v1.148：修复抖音分享链接下载失败——短链含连字符被截断</strong><br>
+      你给的链接 <code>https://v.douyin.com/UKpMQQn-y0s/</code> 下载不了。根因是链接提取正则用 <code>\w+</code>，而 <code>\w</code> 不匹配连字符 <code>-</code>，短链被截成 <code>UKpMQQn</code>；实测这个残缺链接会跳到<strong>优惠券页然后 404</strong>，根本到不了视频页，自然拿不到视频 ID。完整短链能正确跳到 <code>/share/video/7104248417525845256/</code>（HTTP 200，含播放地址）。这版把单条提取、整段文案、批量提取三处正则都改为 <code>[\w-]+</code>，短链完整保留。经实测 ttwid 注册、分享页取 play_addr 整条链路可用。全量单测 <strong>840 项：838 通过、0 失败、2 跳过</strong>。同一张正式签名证书，可直接覆盖安装。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.147（历史）：修复「图片拼接」规格区数字被裁一半、预设文字截断</strong><br>
       你发现宽度/高度输入框里的数字（如 800）只显示一半。根因是输入框被固定成 52dp，与浮动标签争抢垂直空间导致文本被裁剪；这版去掉固定高度、改用 Material3 默认高度，<strong>数字完整显示</strong>。同时把快捷预设字号与内边距收紧，<strong>1080×1080 等长尺寸不再被截成半截</strong>。全量单测 <strong>836 项：834 通过、0 失败、2 跳过</strong>。同一张正式签名证书，可直接覆盖安装。
     </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
