@@ -1,13 +1,13 @@
 {
-  "versionCode": 148,
-  "versionName": "1.147",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk",
-  "size": 29605272,
+  "versionCode": 149,
+  "versionName": "1.148",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk",
+  "size": 29605271,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v217/BingYing-1.147.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk"
   ],
-  "notes": "v1.147 修复「图片拼接」规格区显示：宽度/高度输入框去掉过小的固定高度，改用 Material3 默认高度，数字不再被裁掉一半；快捷预设字号与内边距调整，1080×1080 等长尺寸完整显示不再截断。全量单测 836 项：834 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.148 修复抖音分享链接下载失败：短链 id 含连字符（如 v.douyin.com/UKpMQQn-y0s/）时，旧 \\w+ 正则会把它截成 UKpMQQn，跳转到优惠券页而非视频页，导致拿不到视频 ID。现改用 [\\w-]+ 完整保留短链，单条/整段文案/批量提取三处同步修复。全量单测 840 项：838 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
