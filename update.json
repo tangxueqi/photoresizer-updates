@@ -1,13 +1,13 @@
 {
-  "versionCode": 149,
-  "versionName": "1.149",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk",
-  "size": 29621647,
+  "versionCode": 150,
+  "versionName": "1.150",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk",
+  "size": 29621649,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk"
   ],
-  "notes": "v1.149 修复「抠白底」去掉左上角 Logo：本身是纯白底、带独立角标的商品图，AI 抠图会把 Logo 也当前景留下还会产生白斑。现新增角落 Logo 检测——用连通域精确定位与主图分离的角落小块并填成背景色，主图逐像素零改动、无需模型、无白斑；检测不到才走原 AI 抠图。全量单测 849 项：847 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.150 修复「点升级却提示已是最新版本」：v1.148 用户检查更新时撞上发版后的 CDN 缓存窗口，可达源仍缓存旧清单导致误判。现给每次清单请求加一次性时间戳参数穿透缓存，发版后立即可检测到；移除因仓库超 50MB 而固定 403 的 jsDelivr 源；「已是最新版本」弹窗改为显示当前版本号。全量单测 851 项通过、0 失败。同一张正式签名证书，可直接覆盖安装。"
 }
