@@ -77,14 +77,18 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 29 MB</span>
-      <span class="tag">版本 1.148</span>
+      <span class="tag">版本 1.149</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk" download>下载 APK 安装包（v1.148）</a>
+    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk" download>下载 APK 安装包（v1.149）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.148：修复抖音分享链接下载失败——短链含连字符被截断</strong><br>
+      <strong>✓ v1.149：「抠白底」现在能去掉左上角 Logo——保留中间主图</strong><br>
+      你反馈同一张白底商品图丢给豆包，它能「保留主图、去掉左上角图标」，而程序做不到。原因是 AI 抠图模型只做「前景/背景」二分类——在它眼里 Logo 和商品都是前景都会留下，还会把塑料高光误判成背景产生白斑，它并不认识「哪个是图标」。这版新增<strong>角落 Logo 检测</strong>：这类图本身是纯白底、Logo 是与主图<strong>完全分离的独立小块</strong>，用连通域就能精确定位——最大的块是主图保留，角落独立小块填成背景色清除，<strong>主图逐像素零改动、无需模型、无白斑</strong>，效果与豆包一致且不会误伤产品。检测不到才回退原 AI 抠图。全量单测 <strong>849 项：847 通过、0 失败、2 跳过</strong>。同一张正式签名证书，可直接覆盖安装。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.148（历史）：修复抖音分享链接下载失败——短链含连字符被截断</strong><br>
       你给的链接 <code>https://v.douyin.com/UKpMQQn-y0s/</code> 下载不了。根因是链接提取正则用 <code>\w+</code>，而 <code>\w</code> 不匹配连字符 <code>-</code>，短链被截成 <code>UKpMQQn</code>；实测这个残缺链接会跳到<strong>优惠券页然后 404</strong>，根本到不了视频页，自然拿不到视频 ID。完整短链能正确跳到 <code>/share/video/7104248417525845256/</code>（HTTP 200，含播放地址）。这版把单条提取、整段文案、批量提取三处正则都改为 <code>[\w-]+</code>，短链完整保留。经实测 ttwid 注册、分享页取 play_addr 整条链路可用。全量单测 <strong>840 项：838 通过、0 失败、2 跳过</strong>。同一张正式签名证书，可直接覆盖安装。
     </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
