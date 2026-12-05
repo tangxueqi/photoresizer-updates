@@ -77,14 +77,18 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 29 MB</span>
-      <span class="tag">版本 1.149</span>
+      <span class="tag">版本 1.150</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk" download>下载 APK 安装包（v1.149）</a>
+    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk" download>下载 APK 安装包（v1.150）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.149：「抠白底」现在能去掉左上角 Logo——保留中间主图</strong><br>
+      <strong>✓ v1.150：修复「点升级却提示已是最新版本」——更新检测被 CDN 缓存挡住</strong><br>
+      你反馈手机上是 <strong>v1.148</strong>，点检查更新却提示「已是最新版本」，升级没反应。远端清单确实是 v1.149，但清单提交后仅 14 分钟你就检查了，你网络下可达的镜像/CDN 仍缓存着上一版 v1.148 清单，App「多源取最高版本」拿到的正好等于本地版本，于是误判成最新；另外 jsDelivr 源因仓库超 50MB 固定 403 早已失效。这版给每次清单请求<strong>加一次性时间戳参数穿透缓存</strong>，发版后立刻可检测到；移除失效的 jsDelivr 源；「已是最新版本」弹窗改为<strong>显示当前版本号</strong>，一眼看清自己装的是不是最新。全量单测 <strong>851 项</strong>。同一张正式签名证书，可直接覆盖安装。若你正卡在 v1.148 且应用内检测不到，请用上面的按钮手动下载 v1.150 安装，装好后应用内升级即恢复正常。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.149（历史）：「抠白底」现在能去掉左上角 Logo——保留中间主图</strong><br>
       你反馈同一张白底商品图丢给豆包，它能「保留主图、去掉左上角图标」，而程序做不到。原因是 AI 抠图模型只做「前景/背景」二分类——在它眼里 Logo 和商品都是前景都会留下，还会把塑料高光误判成背景产生白斑，它并不认识「哪个是图标」。这版新增<strong>角落 Logo 检测</strong>：这类图本身是纯白底、Logo 是与主图<strong>完全分离的独立小块</strong>，用连通域就能精确定位——最大的块是主图保留，角落独立小块填成背景色清除，<strong>主图逐像素零改动、无需模型、无白斑</strong>，效果与豆包一致且不会误伤产品。检测不到才回退原 AI 抠图。全量单测 <strong>849 项：847 通过、0 失败、2 跳过</strong>。同一张正式签名证书，可直接覆盖安装。
     </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
