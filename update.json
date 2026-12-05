@@ -1,13 +1,13 @@
 {
-  "versionCode": 150,
-  "versionName": "1.150",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk",
+  "versionCode": 151,
+  "versionName": "1.151",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v221/BingYing-1.151.apk",
   "size": 29621649,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v221/BingYing-1.151.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v221/BingYing-1.151.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v221/BingYing-1.151.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v221/BingYing-1.151.apk"
   ],
-  "notes": "v1.150 修复「点升级却提示已是最新版本」：v1.148 用户检查更新时撞上发版后的 CDN 缓存窗口，可达源仍缓存旧清单导致误判。现给每次清单请求加一次性时间戳参数穿透缓存，发版后立即可检测到；移除因仓库超 50MB 而固定 403 的 jsDelivr 源；「已是最新版本」弹窗改为显示当前版本号。全量单测 851 项通过、0 失败。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.151 修复抠白底后左上角 Logo 残留：旧版按外接矩形相交判定角标，把与 bbox 轻微相交但真实像素隔 7 行白底的独立 Logo 误杀。改为真实像素间隙判定（主图膨胀 3px），Logo 完全清除、主图逐像素零改动，贴太近的碎片仍受保护。全量单测 852 项通过、0 失败。同一张正式签名证书，可直接覆盖安装。"
 }
