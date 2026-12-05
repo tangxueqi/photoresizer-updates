@@ -1,13 +1,13 @@
 {
   "versionCode": 149,
-  "versionName": "1.148",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk",
-  "size": 29605271,
+  "versionName": "1.149",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk",
+  "size": 29621647,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v218/BingYing-1.148.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v219/BingYing-1.149.apk"
   ],
-  "notes": "v1.148 修复抖音分享链接下载失败：短链 id 含连字符（如 v.douyin.com/UKpMQQn-y0s/）时，旧 \\w+ 正则会把它截成 UKpMQQn，跳转到优惠券页而非视频页，导致拿不到视频 ID。现改用 [\\w-]+ 完整保留短链，单条/整段文案/批量提取三处同步修复。全量单测 840 项：838 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.149 修复「抠白底」去掉左上角 Logo：本身是纯白底、带独立角标的商品图，AI 抠图会把 Logo 也当前景留下还会产生白斑。现新增角落 Logo 检测——用连通域精确定位与主图分离的角落小块并填成背景色，主图逐像素零改动、无需模型、无白斑；检测不到才走原 AI 抠图。全量单测 849 项：847 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
