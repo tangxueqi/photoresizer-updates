@@ -77,14 +77,18 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 29 MB</span>
-      <span class="tag">版本 1.150</span>
+      <span class="tag">版本 1.151</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk" download>下载 APK 安装包（v1.150）</a>
+    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v221/BingYing-1.151.apk" download>下载 APK 安装包（v1.151）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v220/BingYing-1.150.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v221/BingYing-1.151.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.150：修复「点升级却提示已是最新版本」——更新检测被 CDN 缓存挡住</strong><br>
+      <strong>✓ v1.151：修复抠白底后左上角 Logo 残留——bbox 相交误杀了独立角标</strong><br>
+      你反馈这张白底商品图抠完左上角仍残留一片绿斑，其他图片正常。用你的原图复现算法找到了根因：Logo 连通域与主图的<strong>外接矩形在 y 方向相交 8 像素</strong>（Logo 到 y=63、主图从 y=55 起），旧版一条安全规则「角标 bbox 不能与主图 bbox 重叠」就把它当成主图碎片跳过了；但实测<strong>重叠区主图像素数为 0</strong>——Logo 最低行 y=63，主图在重叠列的最高行 y=70，实际隔着 7 行白底，主图膨胀 5 像素都碰不到 Logo。这版把判定改为<strong>真实像素间隙</strong>：主图膨胀 3 像素，候选块若有像素落入才认为是贴太近的碎片而放弃，否则当作独立角标清除。用你原图验证：Logo 完全清除、主图<strong>逐像素零改动</strong>，同时贴得更近（3 像素内）的碎片仍受保护不误伤。全量单测 <strong>852 项</strong>。同一张正式签名证书，可直接覆盖安装。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.150（历史）：修复「点升级却提示已是最新版本」——更新检测被 CDN 缓存挡住</strong><br>
       你反馈手机上是 <strong>v1.148</strong>，点检查更新却提示「已是最新版本」，升级没反应。远端清单确实是 v1.149，但清单提交后仅 14 分钟你就检查了，你网络下可达的镜像/CDN 仍缓存着上一版 v1.148 清单，App「多源取最高版本」拿到的正好等于本地版本，于是误判成最新；另外 jsDelivr 源因仓库超 50MB 固定 403 早已失效。这版给每次清单请求<strong>加一次性时间戳参数穿透缓存</strong>，发版后立刻可检测到；移除失效的 jsDelivr 源；「已是最新版本」弹窗改为<strong>显示当前版本号</strong>，一眼看清自己装的是不是最新。全量单测 <strong>851 项</strong>。同一张正式签名证书，可直接覆盖安装。若你正卡在 v1.148 且应用内检测不到，请用上面的按钮手动下载 v1.150 安装，装好后应用内升级即恢复正常。
     </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
