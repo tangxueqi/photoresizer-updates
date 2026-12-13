@@ -1,13 +1,13 @@
 {
-  "versionCode": 152,
-  "versionName": "1.152",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v222/BingYing-1.152.apk",
-  "size": 29621647,
+  "versionCode": 153,
+  "versionName": "1.153",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk",
+  "size": 29867583,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v222/BingYing-1.152.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v222/BingYing-1.152.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v222/BingYing-1.152.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v222/BingYing-1.152.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk"
   ],
-  "notes": "v1.152 视频解析下载后弹窗显示可复制的下载地址：解析出的无水印直链单独弹窗展示，单条即时弹、批量整批结束后列出全部；每条可一键复制，多条另有复制全部。全量单测 856 项：854 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.153 提取音频可选 MP3 / M4A：M4A 不重编码、音质无损最快；MP3 走 MediaCodec 解码 + LAME 真编码，兼容老设备与各类平台，按采样率与声道自动选码率。文件名按所选格式生成，本机处理不上传。全量单测 865 项：863 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
