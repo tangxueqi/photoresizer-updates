@@ -77,14 +77,18 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 66 MB</span>
-      <span class="tag">版本 1.155</span>
+      <span class="tag">版本 1.157</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v225/BingYing-1.155.apk" download>下载 APK 安装包（v1.155）</a>
+    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk" download>下载 APK 安装包（v1.157）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v225/BingYing-1.155.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.155：修复语音识别报错，「提取音频文字」合并进「提取音频」</strong><br>
+      <strong>✓ v1.157：修复「提取音频文字」只识别出无关短句</strong><br>
+      你反馈识别一个 33 秒的视频只出来「你知多 / 我靠着你 / 大部分的速度他不开…」这样几句不对的文字。店家用同一个离线模型把你上传的视频复核了一遍：正确解码后能完整识别出「照相记忆六阶段训练第一节……你能够看到几个箭头……欢迎评论区留言」，说明模型和算法没问题，问题出在<strong>真机上的音频解码环节</strong>。这版：① 解码格式以 MediaCodec 实际输出为准，避免部分设备 Extractor 报的采样率/声道与实际不符导致重采样和声道拆分全错；② 新增解码完整性自检，解出的音频明显短于视频时不再把残缺音频送去识别，而是自动先原样抽出音轨再解码重试，仍不行就明确提示「音频只解出一部分」；③ 结果页新增一行「识别依据：解码格式=… / 输出=…秒 / 视频=…秒」，方便继续定位机型差异。全量单测 878 项：876 通过、0 失败、2 跳过。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.155（历史）：修复语音识别报错，「提取音频文字」合并进「提取音频」</strong><br>
       你反馈 v1.154 点「提取音频文字」报 <code>提取文字失败：com.k2fsa.sherpa.onnx.OfflineRecognizer</code>，并要求把它和「提取音频」放在同一个入口里、由客户选择。<strong>故障根因</strong>：官方 sherpa-onnx 语音识别 JNI 是按 ONNX Runtime <strong>1.28.2</strong> 编译（符号版本 <code>VERS_1.28.2</code>），而应用原有抠图/去水印用的是 Maven 的 <strong>1.28.0</strong>（<code>VERS_1.28.0</code>），两份原生库共用同一文件名导致识别组件初始化失败。这版把两份 ORT 彻底隔离：sherpa 自带匹配的 1.28.2（改名为 <code>libonnxruntime_sherpa.so</code>），原有图片推理继续用 1.28.0，互不冲突；同时在识别前显式加载原生库、错误提示带上具体异常类型，便于定位。<strong>入口合并</strong>：首页点「提取音频」进入后，页内新增「提取方式」选择——<strong>提取音频</strong>（保存 M4A/MP3 文件，可选格式）或 <strong>提取音频文字</strong>（离线中文语音识别，结果页可一键复制），视频下载完成后不再单独冒出按钮。全量单测 <strong>877 项：875 通过、0 失败、2 跳过</strong>。因两份 ORT 共存，APK 约 66 MB；同一张正式签名证书，可直接覆盖安装。
     </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
