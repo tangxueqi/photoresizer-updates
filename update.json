@@ -1,13 +1,13 @@
 {
-  "versionCode": 153,
-  "versionName": "1.153",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk",
-  "size": 29867583,
+  "versionCode": 154,
+  "versionName": "1.154",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v224/BingYing-1.154.apk",
+  "size": 47742924,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v223/BingYing-1.153.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v224/BingYing-1.154.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v224/BingYing-1.154.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v224/BingYing-1.154.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v224/BingYing-1.154.apk"
   ],
-  "notes": "v1.153 提取音频可选 MP3 / M4A：M4A 不重编码、音质无损最快；MP3 走 MediaCodec 解码 + LAME 真编码，兼容老设备与各类平台，按采样率与声道自动选码率。文件名按所选格式生成，本机处理不上传。全量单测 865 项：863 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.154 视频工具新增「提取音频文字」：单条下载完成后点按钮，离线把视频里的语音转成文字并弹窗展示，一键复制或长按全选。首次使用需联网下载约 75MB 中文 Paraformer 识别模型（国内 ModelScope 镜像，只下不传，之后常驻缓存）；识别全程本机完成，视频音频不上传。基于 sherpa-onnx 原生库，音轨解码成 16kHz 单声道 PCM 后按 25 秒分段识别。全量单测 879 项：877 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
