@@ -1,13 +1,13 @@
 {
-  "versionCode": 155,
-  "versionName": "1.155",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v225/BingYing-1.155.apk",
-  "size": 70063603,
+  "versionCode": 157,
+  "versionName": "1.157",
+  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk",
+  "size": 70063613,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v225/BingYing-1.155.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v225/BingYing-1.155.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v225/BingYing-1.155.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v225/BingYing-1.155.apk"
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk"
   ],
-  "notes": "v1.155 修复语音识别原生库冲突并把入口合并进「提取音频」：首页点「提取音频」后，在同一页选「提取音频」（保存 M4A/MP3 音频文件）或「提取音频文字」（离线转文字并一键复制），不再在视频下载完成后单独冒出按钮。根因修复：官方 sherpa-onnx JNI 按 ONNX Runtime 1.28.2 编译，与原应用 1.28.0 的符号版本（VERS_1.28.2 vs VERS_1.28.0）冲突导致初始化失败；现把两份 ORT 彻底隔离，各自带匹配的原生库。错误提示也会显示具体异常类型便于定位。全量单测 877 项：875 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.157 修复「提取音频文字」识别成无关短句的问题：用同一个离线模型对用户上传的视频做了复核，正确解码后可完整识别（「照相记忆六阶段训练…」），说明模型本身没问题，问题出在真机解码环节。这版做了三件事：① 解码格式以 MediaCodec 实际输出为准（部分设备 Extractor 报的采样率/声道与实际不符，会导致重采样和声道拆分全错、识别出乱码）；② 新增解码完整性自检，解码出的音频明显短于视频时长时不再把残缺音频送去识别，而是自动换一条输入（先原样抽出音轨再解码）重试，仍不行则明确提示；③ 结果页显示一行「识别依据：解码格式=…Hz/…声道，输出=…秒，视频=…秒」，便于继续定位机型差异。全量单测 878 项：876 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
