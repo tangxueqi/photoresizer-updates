@@ -1,13 +1,13 @@
 {
-  "versionCode": 157,
-  "versionName": "1.157",
-  "url": "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk",
-  "size": 70063613,
+  "versionCode": 158,
+  "versionName": "1.158",
+  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk",
+  "size": 70063610,
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk"
+    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk"
   ],
-  "notes": "v1.157 修复「提取音频文字」识别成无关短句的问题：用同一个离线模型对用户上传的视频做了复核，正确解码后可完整识别（「照相记忆六阶段训练…」），说明模型本身没问题，问题出在真机解码环节。这版做了三件事：① 解码格式以 MediaCodec 实际输出为准（部分设备 Extractor 报的采样率/声道与实际不符，会导致重采样和声道拆分全错、识别出乱码）；② 新增解码完整性自检，解码出的音频明显短于视频时长时不再把残缺音频送去识别，而是自动换一条输入（先原样抽出音轨再解码）重试，仍不行则明确提示；③ 结果页显示一行「识别依据：解码格式=…Hz/…声道，输出=…秒，视频=…秒」，便于继续定位机型差异。全量单测 878 项：876 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.158 继续修「提取音频文字」识别不对的问题（你反馈 35 秒视频识别出「中片纪义十第三百…」这类不对的文字）。这版查到了几个真问题：① 一个隐藏的解码 bug——MediaExtractor 的 sampleFlags 被原样当 MediaCodec 的 flags 传，其中 SAMPLE_FLAG_PARTIAL_FRAME=4 与 BUFFER_FLAG_END_OF_STREAM=4 撞值，遇到带该标记的音频帧解码器会提前结束，只解出前一小段音频（上次只出来几句很可能就是它）；② 线性重采样原来把 a、b 都取同一个样本，等价最近邻，22050Hz→16000Hz 会把高频镜像混进球音里，改成真正的相邻样本线性插值；③ 语音识别改单线程推理，规避部分 ARM 机型多线程数值抖动；④ 新增「解码音频几乎没有信号（静音/异常）」自检，宁可直接提示也不给幻觉文字；⑤「识别依据」诊断行补上解码帧数与信号能量。同时把 update.json 的第一下载地址换成 gh-proxy.org（旧的 gh-proxy.com 被限速，很可能就是你「点升级一直转圈」的原因）。全量单测 880 项：878 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
