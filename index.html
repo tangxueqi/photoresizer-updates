@@ -77,14 +77,18 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 66 MB</span>
-      <span class="tag">版本 1.157</span>
+      <span class="tag">版本 1.158</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk" download>下载 APK 安装包（v1.157）</a>
+    <a class="btn" href="https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk" download>下载 APK 安装包（v1.158）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v226/BingYing-1.157.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.157：修复「提取音频文字」只识别出无关短句</strong><br>
+      <strong>✓ v1.158：继续修「提取音频文字」识别不对</strong><br>
+      你反馈这条 35 秒视频识别出「中片纪义十第三百…」这类不对的文字。这版查出几个真问题：① <strong>MediaExtractor 的 sampleFlags 被原样当 MediaCodec 的 flags 传</strong>——<code>SAMPLE_FLAG_PARTIAL_FRAME=4</code> 与 <code>BUFFER_FLAG_END_OF_STREAM=4</code> 撞值，带该标记的音频帧会让解码器提前收尾、只解出前一小段；② 线性重采样把 a、b 取成同一个样本（等价最近邻），22050Hz→16000Hz 会把高频镜像混进语音，已改成真正的相邻样本线性插值；③ 语音识别改单线程推理，规避部分 ARM 机型多线程数值抖动；④ 新增「解码音频几乎没有信号」自检；⑤「识别依据」诊断行补上解码帧数与信号能量。另外 update.json 的第一下载地址换成 <code>gh-proxy.org</code>（旧的 gh-proxy.com 被限速，很可能就是你「点升级一直转圈」的原因）。全量单测 880 项：878 通过、0 失败、2 跳过。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.157（历史）：修复「提取音频文字」只识别出无关短句</strong><br>
       你反馈识别一个 33 秒的视频只出来「你知多 / 我靠着你 / 大部分的速度他不开…」这样几句不对的文字。店家用同一个离线模型把你上传的视频复核了一遍：正确解码后能完整识别出「照相记忆六阶段训练第一节……你能够看到几个箭头……欢迎评论区留言」，说明模型和算法没问题，问题出在<strong>真机上的音频解码环节</strong>。这版：① 解码格式以 MediaCodec 实际输出为准，避免部分设备 Extractor 报的采样率/声道与实际不符导致重采样和声道拆分全错；② 新增解码完整性自检，解出的音频明显短于视频时不再把残缺音频送去识别，而是自动先原样抽出音轨再解码重试，仍不行就明确提示「音频只解出一部分」；③ 结果页新增一行「识别依据：解码格式=… / 输出=…秒 / 视频=…秒」，方便继续定位机型差异。全量单测 878 项：876 通过、0 失败、2 跳过。
     </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
