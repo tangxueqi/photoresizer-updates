@@ -1,13 +1,13 @@
 {
-  "versionCode": 165,
-  "versionName": "1.165",
-  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk",
-  "size": 12368774,
+  "versionCode": 166,
+  "versionName": "1.166",
+  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk",
+  "size": 12370907,
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk",
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk"
+    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk",
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk"
   ],
-  "notes": "v1.165：淘宝视频模块可配置登录 Cookie。① 模块中心里点淘宝视频的「设置」，粘贴淘宝网页的 Cookie 并保存（只存在本机私有目录）→ 之后在「视频下载」里粘商品链接就能解析。② 顺便修了「新版 e.tb.cn 短链识别不出商品 ID」：主页返回 200 + 脚本跳转时也能自动跟到商品页。③ 模块中心现在对带界面的解析模块显示「设置」按钮（modules.json 的 hasUi 标记）。这次升级主程序只是为了拿到这个按钮；淘宝模块 1.2.0 已在线上，可直接在模块中心更新，不用重装。全量单测 927 项：925 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.166：模块中心秒开——不用再每次点进去刷半天。① 以前每次进「模块中心」都重新联网拉 modules.json，而且要等 4 个下载源全部超时完才显示列表（最快的源 0.3 秒就回来了，也得白等 4~8 秒）。② 现在把上次拉到的模块清单存在本机，进页面先用缓存立刻画出来（毫秒级），后台静默刷新；刷新成功再更新并回写缓存，断网也能看上次的货架。③ 顺修：已安装模块数之前跟网络一起等，会先显示「已安装 0 个模块」，现在一进页面就是对的。全量单测 940 项：938 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
