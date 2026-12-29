@@ -1,13 +1,13 @@
 {
-  "versionCode": 163,
-  "versionName": "1.163",
-  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk",
-  "size": 12367874,
+  "versionCode": 164,
+  "versionName": "1.164",
+  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk",
+  "size": 12368801,
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk",
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk"
+    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk",
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk"
   ],
-  "notes": "v1.163：蓝牙入口挪到首页右上角小图标。你反馈「蓝牙传输不要占首页版面，像前面版本一样放右上角小图标就行」，这版把首页顶部内容区那张带图标+标题+两行说明的「蓝牙传输」大卡片删掉，改成顶栏副标题那一行右侧的一个小圆形图标（在版本号徽标下方、「模块」按钮左侧），点它照旧进蓝牙传输页；蓝牙传输本身仍跟主程序走、不随模块更新。首页现在只剩「功能模块」列表（装了哪个模块就显示哪个），没有装模块时显示引导卡，版面清爽很多。全量单测 907 项：905 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.164：修「模块装完首页还是空」+「打开模块报 Writable dex file ... is not allowed」。① 首页一直没有模块卡片：模块装好后只把 id/版本写进了 installed.json，首页卡片靠的 showOnHome / homeOrder / group / description / icon 没存，读回来全是默认值（showOnHome=false）→ 首页永远显示「还没有安装功能模块」。这版把这 5 个字段一起存进索引；之前装过的老记录也从模块目录里的 descriptor.json 自动补回来，已装模块不用重装。② 点模块报错：Android 8.0 起系统拒绝加载「可写」的 dex 文件。这版安装模块时把 classes*.dex 设成只读（0444），加载前还会再兜底设一次 —— 已经装过、当时还是可写的模块，升级主程序后直接能打开，也不用重装。全量单测 911 项：909 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
