@@ -1,13 +1,13 @@
 {
-  "versionCode": 158,
-  "versionName": "1.158",
-  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk",
-  "size": 70063610,
+  "versionCode": 159,
+  "versionName": "1.159",
+  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v228/BingYing-1.159.apk",
+  "size": 70112751,
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v227/BingYing-1.158.apk"
+    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v228/BingYing-1.159.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v228/BingYing-1.159.apk",
+    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v228/BingYing-1.159.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v228/BingYing-1.159.apk"
   ],
-  "notes": "v1.158 继续修「提取音频文字」识别不对的问题（你反馈 35 秒视频识别出「中片纪义十第三百…」这类不对的文字）。这版查到了几个真问题：① 一个隐藏的解码 bug——MediaExtractor 的 sampleFlags 被原样当 MediaCodec 的 flags 传，其中 SAMPLE_FLAG_PARTIAL_FRAME=4 与 BUFFER_FLAG_END_OF_STREAM=4 撞值，遇到带该标记的音频帧解码器会提前结束，只解出前一小段音频（上次只出来几句很可能就是它）；② 线性重采样原来把 a、b 都取同一个样本，等价最近邻，22050Hz→16000Hz 会把高频镜像混进球音里，改成真正的相邻样本线性插值；③ 语音识别改单线程推理，规避部分 ARM 机型多线程数值抖动；④ 新增「解码音频几乎没有信号（静音/异常）」自检，宁可直接提示也不给幻觉文字；⑤「识别依据」诊断行补上解码帧数与信号能量。同时把 update.json 的第一下载地址换成 gh-proxy.org（旧的 gh-proxy.com 被限速，很可能就是你「点升级一直转圈」的原因）。全量单测 880 项：878 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.159：模块化架构 + 淘宝视频下载接口。主程序保留原有结构，功能开始拆成可独立安装、独立升级的模块：首页顶栏新增「模块」入口 → 模块中心，可查看/下载/更新/卸载模块；每个模块是独立的 .bmod 包（dex + 清单），装在应用私有目录用 DexClassLoader 加载，改一个模块只换那一个包，不用整包升级。新增视频站点解析模块接口（VideoSiteExtractor）与淘宝/天猫链接识别，下载器支持模块返回的 Referer/UA；「淘宝视频下载」模块位置已就绪（feature-taobao 模板工程 + tools/pack_module.py 打包脚本），把公共区的解析实现搬进 TaobaoExtractor.extract() 后打包上架即可在模块中心按需安装。全量单测 906 项：904 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
