@@ -1,13 +1,13 @@
 {
-  "versionCode": 166,
-  "versionName": "1.166",
-  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk",
-  "size": 12370907,
+  "versionCode": 167,
+  "versionName": "1.167",
+  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v238/BingYing-1.167.apk",
+  "size": 12371146,
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk",
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v237/BingYing-1.166.apk"
+    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v238/BingYing-1.167.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v238/BingYing-1.167.apk",
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v238/BingYing-1.167.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v238/BingYing-1.167.apk"
   ],
-  "notes": "v1.166：模块中心秒开——不用再每次点进去刷半天。① 以前每次进「模块中心」都重新联网拉 modules.json，而且要等 4 个下载源全部超时完才显示列表（最快的源 0.3 秒就回来了，也得白等 4~8 秒）。② 现在把上次拉到的模块清单存在本机，进页面先用缓存立刻画出来（毫秒级），后台静默刷新；刷新成功再更新并回写缓存，断网也能看上次的货架。③ 顺修：已安装模块数之前跟网络一起等，会先显示「已安装 0 个模块」，现在一进页面就是对的。全量单测 940 项：938 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.167：第一次进「模块中心」也不用等。① 上版（1.166）已把模块清单缓存到本机（进过一次后就秒开），但全新安装后第一次进还是要等一次网络。② 这版在 App 启动时就在后台把模块清单拉好写进缓存（约 6 KB，静默、失败不影响启动），所以第一次点模块中心也是直接出列表。③ 加载提示改成「正在更新模块列表…（仅首次需要联网，通常 1~3 秒）」。全量单测 946 项：944 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
