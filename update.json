@@ -1,13 +1,13 @@
 {
-  "versionCode": 160,
-  "versionName": "1.160",
-  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk",
-  "size": 77290367,
+  "versionCode": 161,
+  "versionName": "1.161",
+  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk",
+  "size": 77306751,
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk",
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk"
+    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk",
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk"
   ],
-  "notes": "v1.160：内置「宝贝视频下载」插件，淘宝视频下载开箱即用。把用户提供的 bingying-modules 淘宝视频下载插件直接打进主程序：插件 APK 内置在安装包（与主程序同一张正式证书签名），首次启动自动释放到应用私有目录，无需联网、无需再装模块；首页「模块」→ 模块中心新增「宝贝视频下载」卡片，点「打开」进入插件界面（粘贴淘宝/天猫商品链接 → 解析宝贝视频 → 下载，支持 Cookie 登录）。视频工具的「解析下载」也接上插件：粘贴淘宝链接直接走插件解析器，解析出直链后照常下载到相册 Movies/Taobao。插件是独立可热更新的模块（IFeatureModule 契约，DexClassLoader 动态加载、签名必须与主程序一致），以后淘宝页面改版只需替换插件包。全量单测 913 项：911 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.161：修复内置「宝贝视频下载」插件装不上、模块中心一直显示「未安装」的问题。根因是插件清单的读取路径写错了（插件包里清单在 assets/module-manifest.json，代码却按 module-manifest.json 去找），读不到清单 → 释放失败 → 卡片永远是「未安装」、「打开」按钮是灰的，淘宝链接解析也跟着失效。另外补了两处稳定性改进：① 模块中心进入页面 / 回到前台时会重新读插件状态（之前用 remember 只算一次，状态变了也不刷新）；② APK 签名读取加了兜底路径（部分国产 ROM 上系统接口读不到签名会误判「签名不受信任」），并在 App 启动时就把内置插件释放好，不用等用户先点进模块中心。全量单测 920 项：918 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
