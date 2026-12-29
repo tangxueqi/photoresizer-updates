@@ -77,26 +77,39 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 12 MB</span>
-      <span class="tag">版本 1.163</span>
+      <span class="tag">版本 1.164</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk" download>下载 APK 安装包（v1.163）</a>
+    <a class="btn" href="https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk" download>下载 APK 安装包（v1.164）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-    <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.163：蓝牙入口挪到首页右上角小图标，不再占首页版面</strong><br>
+      <strong>✓ v1.164：修「模块装完首页还是空」+「打开模块报 Writable dex file is not allowed」</strong><br>
+      ① <strong>首页一直没有模块卡片</strong>：模块装好只把 id / 版本写进了 <code>installed.json</code>，
+      而首页卡片是靠 <code>showOnHome</code> / <code>homeOrder</code> / <code>group</code> / <code>description</code> / <code>icon</code> 判断的，
+      这几个字段没存 → 读回来全是默认值（<code>showOnHome=false</code>）→ 首页永远只显示「还没有安装功能模块」。
+      这版把它们一起存进索引；之前装过的老记录会从模块目录里的 <code>descriptor.json</code> 自动补回来，<strong>已装模块不用重装</strong>。
+      ② <strong>点模块报 <code>Writable dex file '.../classes.dex' is not allowed.</code></strong>：
+      Android 8.0 起系统拒绝加载「可写」位置的 dex 文件。这版安装模块时把 <code>classes*.dex</code> 设成只读（0444），
+      加载前还会再兜底设一次 —— 已经装过、当时还是可写的模块，升级主程序后直接能打开，<strong>也不用重装</strong>。
+      全量单测 911 项：909 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.163（历史）：蓝牙入口挪到首页右上角小图标，不再占首页版面</strong><br>
       你反馈「蓝牙传输这个还像前面版本一样的，在首页右上角做个小图标就行，不要占用这些空间」。这版把首页顶部那张「蓝牙传输」大卡片（图标 + 标题 + 两行说明）删掉，改成<strong>顶栏右上角的一个小圆形图标</strong>（在版本号徽标下方、「模块」按钮左边），点它照旧进蓝牙传输页。蓝牙传输本身仍跟主程序走、不随模块更新。首页现在只有「功能模块」列表（装了哪个模块就显示哪个），没装模块时显示一张引导卡，版面干净很多。全量单测 907 项：905 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。
     </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
       <strong>v1.162（历史）：主程序瘦身到 12 MB + 全面模块化（图片处理 / 视频处理 / 6 个视频平台各自独立更新）</strong><br>
       你反馈「下载慢、体积太大」，这版按你的要求把整个 App 做成模块化：<strong>安装包从 73.7 MB 降到 12.4 MB</strong>，因为带原生库的功能全部下沉成独立模块 —— <strong>图片处理</strong>（缩放 / 剪切 / 标注 / 水印 / 签章 / 抠白底 / 拼接 / 分析图片，10.5 MB）、<strong>视频处理</strong>（视频下载 / 改 MD5 / 提取音频与字幕 / 批量改名，9.8 MB）、以及 6 个<strong>视频站点解析模块</strong>（视频号 / 抖音 / 快手 / 淘宝 / 拼多多，各约 45 KB）。主程序只保留<strong>首页骨架 + 蓝牙传输（跟主程序走）+ 模块引擎</strong>：首页顶栏「模块」→ 模块中心按需安装，装好的模块会<strong>自动出现在首页尾部</strong>（以后新增模块只要上架清单，首页尾部直接多一张入口卡片，不用改主程序）；以后改哪个模块的功能<strong>只更新那一个 .bmod</strong>，不用再下载整个 APK。本次同时新增<strong>快手、拼多多</strong>解析，并把原来的淘宝插件收编为统一的「淘宝视频」模块。全量单测 904 项：902 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装；升级后首次打开请先到「模块中心」安装需要的模块。
     </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
       <strong>v1.161（历史）：修复内置「宝贝视频下载」插件装不上，模块中心一直显示「未安装」</strong><br>
-      你截图反馈模块中心里「宝贝视频下载」显示「未安装」、「打开」按钮是灰的。查出来<strong>根因是插件清单的读取路径写错了</strong>：插件包里的清单文件实际在 <code>assets/module-manifest.json</code>，代码却按 <code>module-manifest.json</code> 去找，<code>ZipFile.getEntry</code> 永远取不到 → 释放失败 → 卡片永远是「未安装」、按钮是灰的、淘宝链接解析也跟着失效。<strong>为什么上一版没发现</strong>：单测环境里系统读不到 APK 签名，原来的「签名校验失败」把这个问题挡住了，看起来像签名不通过。这版把 <code>ModuleDescriptor.ASSET_PATH</code> 改成 <code>assets/module-manifest.json</code>（并兼容旧的根目录路径），内置包第一次 <code>manager()</code> 就能正确释放并读出描述。另外补了三处稳定性改进：① 模块中心进入页面 / 回到前台时重新读插件状态（之前用 <code>remember</code> 只算一次，状态变了也不刷新）；② APK 签名读取加兜底路径（部分国产 ROM 上系统接口读不到签名会误判「签名不受信任」），宿主签名也支持从自身 APK 文件读取、并加入正式证书白名单；③ App 启动时就把内置插件释放好（后台线程，不阻塞启动），不用等用户先点进模块中心。全量单测 920 项：918 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。</div>
-    <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
+      你截图反馈模块中心里「宝贝视频下载」显示「未安装」、「打开」按钮是灰的。查出来<strong>根因是插件清单的读取路径写错了</strong>：插件包里的清单文件实际在 <code>assets/module-manifest.json</code>，代码却按 <code>module-manifest.json</code> 去找，<code>ZipFile.getEntry</code> 永远取不到 → 释放失败 → 卡片永远是「未安装」、按钮是灰的、淘宝链接解析也跟着失效。<strong>为什么上一版没发现</strong>：单测环境里系统读不到 APK 签名，原来的「签名校验失败」把这个问题挡住了，看起来像签名不通过。这版把 <code>ModuleDescriptor.ASSET_PATH</code> 改成 <code>assets/module-manifest.json</code>（并兼容旧的根目录路径），内置包第一次 <code>manager()</code> 就能正确释放并读出描述。另外补了三处稳定性改进：① 模块中心进入页面 / 回到前台时重新读插件状态（之前用 <code>remember</code> 只算一次，状态变了也不刷新）；② APK 签名读取加兜底路径（部分国产 ROM 上系统接口读不到签名会误判「签名不受信任」），宿主签名也支持从自身 APK 文件读取、并加入正式证书白名单；③ App 启动时就把内置插件释放好（后台线程，不阻塞启动），不用等用户先点进模块中心。全量单测 920 项：918 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
       <strong>✓ v1.160：内置「宝贝视频下载」插件，淘宝视频下载开箱即用</strong><br>
-      按你提供的 <code>bingying-modules</code> 包，把<strong>淘宝视频下载插件</strong>直接打进主程序：插件 APK 内置在安装包里（用同一张正式证书签名），首次启动自动释放，无需联网、无需再去模块中心安装；首页「模块」→ 模块中心新增「<strong>宝贝视频下载</strong>」卡片，点「打开」进入插件界面（粘贴淘宝/天猫商品链接 → 解析宝贝视频 → 下载，支持 Cookie 登录）。视频工具的「解析下载」也接上了插件：粘贴淘宝链接直接走插件解析器，解析出直链后照常下载到相册（<code>Movies/Taobao</code>）。插件是独立可热更新的模块（<code>IFeatureModule</code> 契约，DexClassLoader 动态加载、签名必须与主程序一致），以后淘宝页面改版只需替换插件包。全量单测 913 项：911 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。</div>
+      按你提供的 <code>bingying-modules</code> 包，把<strong>淘宝视频下载插件</strong>直接打进主程序：插件 APK 内置在安装包里（用同一张正式证书签名），首次启动自动释放，无需联网、无需再去模块中心安装；首页「模块」→ 模块中心新增「<strong>宝贝视频下载</strong>」卡片，点「打开」进入插件界面（粘贴淘宝/天猫商品链接 → 解析宝贝视频 → 下载，支持 Cookie 登录）。视频工具的「解析下载」也接上了插件：粘贴淘宝链接直接走插件解析器，解析出直链后照常下载到相册（<code>Movies/Taobao</code>）。插件是独立可热更新的模块（<code>IFeatureModule</code> 契约，DexClassLoader 动态加载、签名必须与主程序一致），以后淘宝页面改版只需替换插件包。全量单测 913 项：911 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。
+    </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
       <strong>v1.159（历史）：模块化架构 + 淘宝视频下载接口</strong><br>
       按你的要求，主程序保留原有结构，功能开始拆成<strong>可独立安装、独立升级的模块</strong>：首页顶栏新增「<strong>模块</strong>」入口 → 模块中心，可查看/下载/更新/卸载模块；每个模块是独立的 <code>.bmod</code> 包（dex + 清单），装在应用私有目录，用 <code>DexClassLoader</code> 加载，改一个模块只换那一个包，不用重新装整个 APK。同时新增<strong>视频站点解析模块接口</strong>（<code>VideoSiteExtractor</code>）与<strong>淘宝/天猫链接识别</strong>，下载器支持模块返回的 Referer/UA；「淘宝视频下载」已按模块位置就绪（<code>feature-taobao</code> 模板工程 + <code>tools/pack_module.py</code> 打包脚本）。全量单测 906 项：904 通过、0 失败、2 跳过。
