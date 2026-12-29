@@ -108,23 +108,24 @@
     {
       "id": "video_taobao",
       "name": "淘宝视频",
-      "versionCode": 2,
-      "versionName": "1.1.0",
+      "versionCode": 3,
+      "versionName": "1.2.0",
       "type": "video_extractor",
       "group": "video_source",
       "homeOrder": 33,
       "showOnHome": false,
       "entry": "com.example.photoresizer.videosources.VideoTaobaoModule",
-      "url": "https://github.com/tangxueqi/photoresizer-updates/releases/download/v234/video_taobao-1.1.0.bmod",
+      "url": "https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/video_taobao-1.2.0.bmod",
       "mirrors": [
-        "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v234/video_taobao-1.1.0.bmod",
-        "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v234/video_taobao-1.1.0.bmod"
+        "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/video_taobao-1.2.0.bmod",
+        "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/video_taobao-1.2.0.bmod"
       ],
-      "size": 45775,
-      "sha256": "3c3bbd6909901567ee184440ab51196a93fbe14a0bd4199152767636ce37202c",
-      "description": "解析淘宝 / 天猫商品链接，下载宝贝主图视频",
+      "size": 58540,
+      "sha256": "caba3c5cf75223888c5322e08aad11ec999c42c40a5bcbe0b6588ae887b638bf",
+      "description": "解析淘宝 / 天猫商品链接，下载宝贝主图视频（设置里可配登录 Cookie）",
       "minHost": 162,
-      "icon": "🛒"
+      "icon": "🛒",
+      "hasUi": true
     },
     {
       "id": "video_pdd",
