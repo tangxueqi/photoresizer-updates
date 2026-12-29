@@ -77,15 +77,18 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 66 MB</span>
-      <span class="tag">版本 1.159</span>
+      <span class="tag">版本 1.160</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v228/BingYing-1.159.apk" download>下载 APK 安装包（v1.159）</a>
+    <a class="btn" href="https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk" download>下载 APK 安装包（v1.160）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v228/BingYing-1.159.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.159：模块化架构 + 淘宝视频下载接口</strong><br>
-      按你的要求，主程序保留原有结构，功能开始拆成<strong>可独立安装、独立升级的模块</strong>：首页顶栏新增「<strong>模块</strong>」入口 → 模块中心，可查看/下载/更新/卸载模块；每个模块是独立的 <code>.bmod</code> 包（dex + 清单），装在应用私有目录，用 <code>DexClassLoader</code> 加载，改一个模块只换那一个包，不用重新装整个 APK。同时新增<strong>视频站点解析模块接口</strong>（<code>VideoSiteExtractor</code>）与<strong>淘宝/天猫链接识别</strong>，下载器支持模块返回的 Referer/UA；「淘宝视频下载」已按模块位置就绪（<code>feature-taobao</code> 模板工程 + <code>tools/pack_module.py</code> 打包脚本），等把公共区里的解析实现搬进 <code>TaobaoExtractor.extract()</code> 后打包上架即可在模块中心按需安装。全量单测 906 项：904 通过、0 失败、2 跳过。
+      <strong>✓ v1.160：内置「宝贝视频下载」插件，淘宝视频下载开箱即用</strong><br>
+      按你提供的 <code>bingying-modules</code> 包，把<strong>淘宝视频下载插件</strong>直接打进主程序：插件 APK 内置在安装包里（用同一张正式证书签名），首次启动自动释放，无需联网、无需再去模块中心安装；首页「模块」→ 模块中心新增「<strong>宝贝视频下载</strong>」卡片，点「打开」进入插件界面（粘贴淘宝/天猫商品链接 → 解析宝贝视频 → 下载，支持 Cookie 登录）。视频工具的「解析下载」也接上了插件：粘贴淘宝链接直接走插件解析器，解析出直链后照常下载到相册（<code>Movies/Taobao</code>）。插件是独立可热更新的模块（<code>IFeatureModule</code> 契约，DexClassLoader 动态加载、签名必须与主程序一致），以后淘宝页面改版只需替换插件包。全量单测 913 项：911 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。</div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.159（历史）：模块化架构 + 淘宝视频下载接口</strong><br>
+      按你的要求，主程序保留原有结构，功能开始拆成<strong>可独立安装、独立升级的模块</strong>：首页顶栏新增「<strong>模块</strong>」入口 → 模块中心，可查看/下载/更新/卸载模块；每个模块是独立的 <code>.bmod</code> 包（dex + 清单），装在应用私有目录，用 <code>DexClassLoader</code> 加载，改一个模块只换那一个包，不用重新装整个 APK。同时新增<strong>视频站点解析模块接口</strong>（<code>VideoSiteExtractor</code>）与<strong>淘宝/天猫链接识别</strong>，下载器支持模块返回的 Referer/UA；「淘宝视频下载」已按模块位置就绪（<code>feature-taobao</code> 模板工程 + <code>tools/pack_module.py</code> 打包脚本）。全量单测 906 项：904 通过、0 失败、2 跳过。
     </div>
     <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
       <strong>v1.158（历史）：继续修「提取音频文字」识别不对</strong><br>
