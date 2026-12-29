@@ -1,13 +1,13 @@
 {
-  "versionCode": 162,
-  "versionName": "1.162",
-  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk",
-  "size": 12366993,
+  "versionCode": 163,
+  "versionName": "1.163",
+  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk",
+  "size": 12367874,
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk",
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk"
+    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk",
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v232/BingYing-1.163.apk"
   ],
-  "notes": "v1.162：主程序瘦身 + 全面模块化。安装包从 73.7 MB 降到 12.4 MB，因为把所有带原生库的功能下沉成了独立模块：图片处理（缩放 / 剪切 / 标注 / 水印 / 签章 / 抠白底 / 拼接 / 分析图片，10.5 MB）、视频处理（视频下载 / 改 MD5 / 提取音频与字幕 / 批量改名，9.8 MB）、以及 6 个视频站点解析模块（视频号 / 抖音 / 快手 / 淘宝 / 拼多多，各约 45 KB）。主程序现在只保留首页骨架、蓝牙传输和模块引擎：首页顶栏「模块」进入模块中心按需安装，装好的模块会在首页尾部自动多出入口卡片（以后新增模块直接上架清单即可，主程序不用改代码），并支持单模块升级 —— 改哪个模块只重新下载那一个 .bmod，不用再下载整个 APK。本次同时新增快手、拼多多解析，并把之前的淘宝插件收编为统一的「淘宝视频」模块。全量单测 904 项：902 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装（首次启动后请到「模块中心」安装需要的模块）。"
+  "notes": "v1.163：蓝牙入口挪到首页右上角小图标。你反馈「蓝牙传输不要占首页版面，像前面版本一样放右上角小图标就行」，这版把首页顶部内容区那张带图标+标题+两行说明的「蓝牙传输」大卡片删掉，改成顶栏副标题那一行右侧的一个小圆形图标（在版本号徽标下方、「模块」按钮左侧），点它照旧进蓝牙传输页；蓝牙传输本身仍跟主程序走、不随模块更新。首页现在只剩「功能模块」列表（装了哪个模块就显示哪个），没有装模块时显示引导卡，版面清爽很多。全量单测 907 项：905 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
