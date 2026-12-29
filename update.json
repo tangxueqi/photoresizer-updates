@@ -1,13 +1,13 @@
 {
-  "versionCode": 164,
-  "versionName": "1.164",
-  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk",
-  "size": 12368801,
+  "versionCode": 165,
+  "versionName": "1.165",
+  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk",
+  "size": 12368774,
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk",
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk"
+    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk",
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk"
   ],
-  "notes": "v1.164：修「模块装完首页还是空」+「打开模块报 Writable dex file ... is not allowed」。① 首页一直没有模块卡片：模块装好后只把 id/版本写进了 installed.json，首页卡片靠的 showOnHome / homeOrder / group / description / icon 没存，读回来全是默认值（showOnHome=false）→ 首页永远显示「还没有安装功能模块」。这版把这 5 个字段一起存进索引；之前装过的老记录也从模块目录里的 descriptor.json 自动补回来，已装模块不用重装。② 点模块报错：Android 8.0 起系统拒绝加载「可写」的 dex 文件。这版安装模块时把 classes*.dex 设成只读（0444），加载前还会再兜底设一次 —— 已经装过、当时还是可写的模块，升级主程序后直接能打开，也不用重装。全量单测 911 项：909 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.165：淘宝视频模块可配置登录 Cookie。① 模块中心里点淘宝视频的「设置」，粘贴淘宝网页的 Cookie 并保存（只存在本机私有目录）→ 之后在「视频下载」里粘商品链接就能解析。② 顺便修了「新版 e.tb.cn 短链识别不出商品 ID」：主页返回 200 + 脚本跳转时也能自动跟到商品页。③ 模块中心现在对带界面的解析模块显示「设置」按钮（modules.json 的 hasUi 标记）。这次升级主程序只是为了拿到这个按钮；淘宝模块 1.2.0 已在线上，可直接在模块中心更新，不用重装。全量单测 927 项：925 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
 }
