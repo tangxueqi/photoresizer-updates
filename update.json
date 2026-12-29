@@ -1,13 +1,13 @@
 {
-  "versionCode": 161,
-  "versionName": "1.161",
-  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk",
-  "size": 77306751,
+  "versionCode": 162,
+  "versionName": "1.162",
+  "url": "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk",
+  "size": 12366993,
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk",
-    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk",
-    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk",
-    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v230/BingYing-1.161.apk"
+    "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk",
+    "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk",
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk",
+    "https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/BingYing-1.162.apk"
   ],
-  "notes": "v1.161：修复内置「宝贝视频下载」插件装不上、模块中心一直显示「未安装」的问题。根因是插件清单的读取路径写错了（插件包里清单在 assets/module-manifest.json，代码却按 module-manifest.json 去找），读不到清单 → 释放失败 → 卡片永远是「未安装」、「打开」按钮是灰的，淘宝链接解析也跟着失效。另外补了两处稳定性改进：① 模块中心进入页面 / 回到前台时会重新读插件状态（之前用 remember 只算一次，状态变了也不刷新）；② APK 签名读取加了兜底路径（部分国产 ROM 上系统接口读不到签名会误判「签名不受信任」），并在 App 启动时就把内置插件释放好，不用等用户先点进模块中心。全量单测 920 项：918 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
+  "notes": "v1.162：主程序瘦身 + 全面模块化。安装包从 73.7 MB 降到 12.4 MB，因为把所有带原生库的功能下沉成了独立模块：图片处理（缩放 / 剪切 / 标注 / 水印 / 签章 / 抠白底 / 拼接 / 分析图片，10.5 MB）、视频处理（视频下载 / 改 MD5 / 提取音频与字幕 / 批量改名，9.8 MB）、以及 6 个视频站点解析模块（视频号 / 抖音 / 快手 / 淘宝 / 拼多多，各约 45 KB）。主程序现在只保留首页骨架、蓝牙传输和模块引擎：首页顶栏「模块」进入模块中心按需安装，装好的模块会在首页尾部自动多出入口卡片（以后新增模块直接上架清单即可，主程序不用改代码），并支持单模块升级 —— 改哪个模块只重新下载那一个 .bmod，不用再下载整个 APK。本次同时新增快手、拼多多解析，并把之前的淘宝插件收编为统一的「淘宝视频」模块。全量单测 898 项：896 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装（首次启动后请到「模块中心」安装需要的模块）。"
 }
