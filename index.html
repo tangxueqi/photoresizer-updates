@@ -77,14 +77,24 @@
     <div class="meta">
       <span class="tag">Android 7.0+</span>
       <span class="tag">约 12 MB</span>
-      <span class="tag">版本 1.164</span>
+      <span class="tag">版本 1.165</span>
       <span class="tag">正式签名版</span>
     </div>
-    <a class="btn" href="https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk" download>下载 APK 安装包（v1.164）</a>
+    <a class="btn" href="https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk" download>下载 APK 安装包（v1.165）</a>
     <span class="btn-sub">国内加速下载地址（GitHub Releases 加速镜像，支持多镜像自动切换与并行下载）</span>
-    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v233/BingYing-1.164.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
+    <span class="btn-sub">若加速镜像不可用，点 <a href="https://github.com/tangxueqi/photoresizer-updates/releases/download/v235/BingYing-1.165.apk" target="_blank">GitHub 直链</a> 或换用桌面浏览器下载后再传手机</span>
     <div class="warn" style="margin-top:14px;background:#E8F6EE;border-color:#A9D9BE;color:#1F6B3A">
-      <strong>✓ v1.164：修「模块装完首页还是空」+「打开模块报 Writable dex file is not allowed」</strong><br>
+      <strong>✓ v1.165：淘宝视频模块加了「Cookie 设置」入口 + 修新版 e.tb.cn 短链</strong><br>
+      ① <strong>Cookie 设置入口</strong>：模块中心 → 「视频解析（各平台）」里「淘宝视频」装好后，卡片上多一个<strong>「设置」按钮</strong>，
+      点进去就是 Cookie 配置页：把淘宝网页的 Cookie 整段粘进去 → 保存（只存在手机本机，不上传）。
+      之后在「视频下载」里粘商品链接就能解析出视频。<br>
+      ② <strong>修新版 e.tb.cn 短链识别不出商品 ID</strong>：淘宝新版短链不再返回 302，而是返回 200 的页面 + 脚本跳转
+      （<code>location.replace(url)</code>），旧解析器只跟 HTTP 重定向所以取不到 ID。这版补上脚本跳转、meta refresh 解析。<br>
+      ③ 这两项其实都在<strong>「淘宝视频」模块 1.2.0</strong> 里，模块中心直接「更新到 v1.2.0」即可（约 58 KB），不用重装主程序。
+      这次升级主程序只是为了拿到模块中心那个「设置」按钮。全量单测 927 项：925 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。
+    </div>
+    <div class="warn" style="margin-top:10px;background:#F0F4FF;border-color:#A9BFE0;color:#1F3D6B">
+      <strong>v1.164（历史）：修「模块装完首页还是空」+「打开模块报 Writable dex file is not allowed」</strong><br>
       ① <strong>首页一直没有模块卡片</strong>：模块装好只把 id / 版本写进了 <code>installed.json</code>，
       而首页卡片是靠 <code>showOnHome</code> / <code>homeOrder</code> / <code>group</code> / <code>description</code> / <code>icon</code> 判断的，
       这几个字段没存 → 读回来全是默认值（<code>showOnHome=false</code>）→ 首页永远只显示「还没有安装功能模块」。
