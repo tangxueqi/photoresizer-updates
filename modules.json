@@ -1,4 +1,151 @@
 {
-  "schema": 1,
-  "modules": []
+  "modules": [
+    {
+      "id": "image",
+      "name": "图片处理",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "type": "feature",
+      "group": "image",
+      "homeOrder": 10,
+      "showOnHome": true,
+      "entry": "com.example.photoresizer.feature.image.ImageProcessingModule",
+      "url": "https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/image-1.0.0.bmod",
+      "mirrors": [
+        "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/image-1.0.0.bmod",
+        "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/image-1.0.0.bmod"
+      ],
+      "size": 10994195,
+      "sha256": "6614581cfc1b55f0908b7b6c2484fa69ab13b9b90915cd078e5515087921c1b9",
+      "description": "缩放 · 剪切 · 标注 · 水印 · 签章 · 抠白底 · 拼接 · 分析图片",
+      "minHost": 162,
+      "icon": "🖼"
+    },
+    {
+      "id": "video",
+      "name": "视频处理",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "type": "feature",
+      "group": "video",
+      "homeOrder": 20,
+      "showOnHome": true,
+      "entry": "com.example.photoresizer.feature.video.VideoProcessingModule",
+      "url": "https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video-1.0.0.bmod",
+      "mirrors": [
+        "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video-1.0.0.bmod",
+        "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video-1.0.0.bmod"
+      ],
+      "size": 10270253,
+      "sha256": "5602c47528c7c86e3189489c562eb58a362720709699c83e01073db06ad78607",
+      "description": "视频下载 · 改 MD5 · 提取音频与字幕 · 批量改名",
+      "minHost": 162,
+      "icon": "🎬"
+    },
+    {
+      "id": "video_channels",
+      "name": "视频号下载",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "type": "video_extractor",
+      "group": "video_source",
+      "homeOrder": 30,
+      "showOnHome": false,
+      "entry": "com.example.photoresizer.videosources.VideoChannelsModule",
+      "url": "https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_channels-1.0.0.bmod",
+      "mirrors": [
+        "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_channels-1.0.0.bmod",
+        "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_channels-1.0.0.bmod"
+      ],
+      "size": 45055,
+      "sha256": "433777182563e5fe88143881e0a827376251fb32616a82cd5c250ca876a4656e",
+      "description": "解析微信视频号分享链接，无水印下载",
+      "minHost": 162,
+      "icon": "📺"
+    },
+    {
+      "id": "video_douyin",
+      "name": "抖音下载",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "type": "video_extractor",
+      "group": "video_source",
+      "homeOrder": 31,
+      "showOnHome": false,
+      "entry": "com.example.photoresizer.videosources.VideoDouyinModule",
+      "url": "https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_douyin-1.0.0.bmod",
+      "mirrors": [
+        "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_douyin-1.0.0.bmod",
+        "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_douyin-1.0.0.bmod"
+      ],
+      "size": 45053,
+      "sha256": "9f0094b6024e2233a7e2c15ea3b107c09da9779288618248edd89f5e17becf60",
+      "description": "解析抖音 / 今日头条分享链接，无水印下载",
+      "minHost": 162,
+      "icon": "🎵"
+    },
+    {
+      "id": "video_kuaishou",
+      "name": "快手下载",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "type": "video_extractor",
+      "group": "video_source",
+      "homeOrder": 32,
+      "showOnHome": false,
+      "entry": "com.example.photoresizer.videosources.VideoKuaishouModule",
+      "url": "https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_kuaishou-1.0.0.bmod",
+      "mirrors": [
+        "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_kuaishou-1.0.0.bmod",
+        "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_kuaishou-1.0.0.bmod"
+      ],
+      "size": 45055,
+      "sha256": "93f9344a5976c667cf53223b6805789afe2eb32437cef04c15ea99f77d8a8c63",
+      "description": "解析快手分享链接，无水印下载",
+      "minHost": 162,
+      "icon": "⚡"
+    },
+    {
+      "id": "video_taobao",
+      "name": "淘宝视频",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "type": "video_extractor",
+      "group": "video_source",
+      "homeOrder": 33,
+      "showOnHome": false,
+      "entry": "com.example.photoresizer.videosources.VideoTaobaoModule",
+      "url": "https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_taobao-1.0.0.bmod",
+      "mirrors": [
+        "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_taobao-1.0.0.bmod",
+        "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_taobao-1.0.0.bmod"
+      ],
+      "size": 45053,
+      "sha256": "b2df3c1ba1f4d64777efd0df6cc6ebaf49910a91e17354bb587770a0a4a917e1",
+      "description": "解析淘宝 / 天猫商品链接，下载宝贝主图视频",
+      "minHost": 162,
+      "icon": "🛒"
+    },
+    {
+      "id": "video_pdd",
+      "name": "拼多多视频",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "type": "video_extractor",
+      "group": "video_source",
+      "homeOrder": 34,
+      "showOnHome": false,
+      "entry": "com.example.photoresizer.videosources.VideoPddModule",
+      "url": "https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_pdd-1.0.0.bmod",
+      "mirrors": [
+        "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_pdd-1.0.0.bmod",
+        "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v231/video_pdd-1.0.0.bmod"
+      ],
+      "size": 45050,
+      "sha256": "fd9d61488856f758f744765ff649f88b525f145c76df1a7a62f9cd1c1f354e5a",
+      "description": "解析拼多多商品 / 多多视频链接（需拼多多登录 Cookie）",
+      "minHost": 162,
+      "icon": "🍎"
+    }
+  ]
 }
