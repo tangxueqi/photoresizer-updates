@@ -6,7 +6,7 @@
   "mirrors": [
     "https://gh-proxy.org/https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk",
     "https://ghproxy.net/https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk",
-    "https://ghfast.top/https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk",
+    "https://gh-proxy.com/https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk",
     "https://github.com/tangxueqi/photoresizer-updates/releases/download/v229/BingYing-1.160.apk"
   ],
   "notes": "v1.160：内置「宝贝视频下载」插件，淘宝视频下载开箱即用。把用户提供的 bingying-modules 淘宝视频下载插件直接打进主程序：插件 APK 内置在安装包（与主程序同一张正式证书签名），首次启动自动释放到应用私有目录，无需联网、无需再装模块；首页「模块」→ 模块中心新增「宝贝视频下载」卡片，点「打开」进入插件界面（粘贴淘宝/天猫商品链接 → 解析宝贝视频 → 下载，支持 Cookie 登录）。视频工具的「解析下载」也接上插件：粘贴淘宝链接直接走插件解析器，解析出直链后照常下载到相册 Movies/Taobao。插件是独立可热更新的模块（IFeatureModule 契约，DexClassLoader 动态加载、签名必须与主程序一致），以后淘宝页面改版只需替换插件包。全量单测 913 项：911 通过、0 失败、2 跳过。同一张正式签名证书，可直接覆盖安装。"
